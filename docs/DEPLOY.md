@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-- [ ] MySQL 8.0+ database provisioned (PlanetScale, Aiven, Railway, or ClearDB)
+- [ ] MySQL 8.0+ database (Aiven, TiDB Cloud, Railway, or other managed provider - verify current terms in provider dashboard)
 - [ ] Brevo (Sendinblue) account with API key
 - [ ] Render.com account (backend hosting)
 - [ ] Vercel account (frontend hosting)
@@ -220,7 +220,7 @@ Check Render logs for active connections. No errors should appear.
 ## 6. Monitoring & Maintenance
 
 ### Database Backups
-- **PlanetScale**: Auto-daily backups on paid plans
+- **Managed MySQL**: Verify backup policies in provider dashboard
 - **Aiven**: Configure backup retention in console
 - **Railway**: Manual exports or paid backup plans
 
