@@ -1,0 +1,22 @@
+#!/bin/sh
+# GoldenHour pre-commit hook
+# Runs backend test-compile and frontend lint to block broken commits
+
+echo "==> [Pre-commit] Checking backend test compilation..."
+cd backend || exit 1
+if ! mvn -q -B test-compile; then
+    echo "❌ [Pre-commit] Backend test compilation failed. Commit aborted."
+    exit 1
+fi
+cd .. || exit 1
+
+echo "==> [Pre-commit] Checking frontend lint..."
+cd frontend || exit 1
+if ! npm run lint; then
+    echo "❌ [Pre-commit] Frontend lint failed. Commit aborted."
+    exit 1
+fi
+cd .. || exit 1
+
+echo "✅ [Pre-commit] All pre-commit checks passed."
+exit 0

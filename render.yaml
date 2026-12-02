@@ -1,0 +1,67 @@
+﻿services:
+  - type: web
+    name: goldenhour-backend
+    runtime: docker
+    dockerContext: backend
+    dockerfilePath: backend/Dockerfile
+    region: singapore
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: PORT
+        value: 8080
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSL
+        value: true
+      - key: JWT_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM_EMAIL
+        sync: false
+      - key: MAIL_FROM_NAME
+        value: GoldenHour
+      - key: EMAIL_DAILY_BUDGET
+        value: 250
+      - key: APP_SECRET_KEY
+        sync: false
+      - key: ADMIN_TOTP_ENCRYPTION_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_INITIAL_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-1.5-flash
+      - key: TEST_EMAIL_TO
+        sync: false
+      - key: TURNSTILE_ENABLED
+        value: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      - key: DONOR_EMAIL_DOMAINS
+        value: gmail.com
+      - key: APP_SUPPORT_EMAIL
+        value: support@goldenhour.org
+
+# Note: Render's free database is PostgreSQL. This app requires MySQL.
+# You must provision an external MySQL database (e.g., PlanetScale, Aiven, Railway)
+# and configure the DB_* environment variables above.

@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply font-inter antialiased bg-midnight text-white transition-colors duration-300;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sora;
+  }
+  * {
+    @apply border-white/10;
+  }
+  *:focus-visible {
+    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-midnight;
+  }
+  /* Fix Leaflet tiles: prevent global img constraints from breaking tile layout */
+  .leaflet-tile-pane img {
+    max-width: none !important;
+    max-height: none !important;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-lg shadow-black/20;
+  }
+  .btn {
+    @apply px-6 py-3 rounded-3xl font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-gold;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-crimson to-magenta hover:shadow-lg hover:shadow-crimson/50 active:scale-95;
+  }
+  .btn-secondary {
+    @apply btn glass hover:bg-white/10;
+  }
+  .skeleton {
+    @apply motion-safe:animate-shimmer bg-gradient-to-r from-white/5 via-white/10 to-white/5 bg-[length:1000px_100%] rounded-2xl;
+  }
+  /* Form inputs — dark-only */
+  .input-primary {
+    @apply bg-white/5 border border-white/20 rounded-xl text-white placeholder:text-white/40
+           focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold/50 transition-colors;
+    color-scheme: dark;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-crimson via-magenta to-gold;
+  }
+  .glow-crimson {
+    box-shadow: 0 0 20px rgba(255, 45, 85, 0.5), 0 0 40px rgba(255, 45, 85, 0.3);
+  }
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(255, 176, 32, 0.5), 0 0 40px rgba(255, 176, 32, 0.3);
+  }
+  .glow-teal {
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.5), 0 0 40px rgba(20, 184, 166, 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-name: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 110ms !important;
+    transition-property: opacity !important;
+  }
+}

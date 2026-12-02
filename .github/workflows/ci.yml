@@ -1,0 +1,178 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main, master, feature/** ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  secrets-scan:
+    name: Secret Scan (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  backend:
+    name: Backend Tests (Java 17 & MySQL)
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: lifelink_test
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_USER: lifelink
+          MYSQL_PASSWORD: LifeLink@123
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Compile Backend Test Sources
+        run: |
+          cd backend
+          mvn -B test-compile
+
+      - name: Run Backend Tests
+        run: |
+          cd backend
+          mvn -B test
+        env:
+          DB_URL: jdbc:mysql://127.0.0.1:3306/lifelink_test?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+          DB_USERNAME: lifelink
+          DB_PASSWORD: LifeLink@123
+
+      - name: Upload Surefire Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: backend/target/surefire-reports/
+          if-no-files-found: ignore
+
+  frontend:
+    name: Frontend Tests & Build (Node 20)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies cleanly
+        run: |
+          cd frontend
+          npm ci
+
+      - name: Verify test configuration rules
+        run: |
+          cd frontend
+          npm run check:test-config
+
+      - name: Lint
+        run: |
+          cd frontend
+          npm run lint
+
+      - name: Audit Production npm Dependencies
+        run: |
+          cd frontend
+          npm audit --omit=dev --audit-level=high
+
+      - name: Run Vitest Suites
+        run: |
+          cd frontend
+          npm test
+
+      - name: Build Production Bundle
+        run: |
+          cd frontend
+          npm run build
+
+  dependency-audit:
+    name: OWASP Dependency Check (Backend)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Cache OWASP NVD Data
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/owasp/dependency-check-data
+          key: owasp-nvd-${{ runner.os }}
+
+      - name: Run OWASP Dependency-Check (CVSS >= 7 fails build)
+        run: |
+          cd backend
+          mvn -B org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+
+  codeql:
+    name: CodeQL SAST Analysis
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [ 'java-kotlin', 'javascript-typescript' ]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+
+      - name: Set up JDK 17
+        if: matrix.language == 'java-kotlin'
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Build Backend for CodeQL
+        if: matrix.language == 'java-kotlin'
+        run: |
+          cd backend
+          mvn -B compile -DskipTests
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3

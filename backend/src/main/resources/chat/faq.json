@@ -1,0 +1,971 @@
+[
+  {
+    "id": "about-1",
+    "category": "about",
+    "roles": [
+      "donor",
+      "hospital",
+      "admin"
+    ],
+    "question": "What is Jaanu?",
+    "keywords": [
+      "jaanu",
+      "assistant",
+      "chatbot",
+      "who"
+    ],
+    "answer": "Jaanu is the GoldenHour guide. I can answer questions about donating blood, your alerts, your account, and how GoldenHour works. I am not a doctor and cannot give medical advice. For medical questions, please ask the blood bank team or a doctor.",
+    "answer_short": "I am Jaanu, the GoldenHour guide for blood donation and account questions. Ask the blood bank or a doctor for medical advice.",
+    "links": []
+  },
+  {
+    "id": "about-2",
+    "category": "about",
+    "roles": [
+      "donor",
+      "hospital",
+      "admin"
+    ],
+    "question": "Why is it called Jaanu?",
+    "keywords": [
+      "jaanu",
+      "jaan",
+      "name",
+      "meaning",
+      "mean",
+      "why",
+      "why called",
+      "why is it called jaanu",
+      "why jaanu",
+      "jaanu meaning",
+      "jaanu name meaning",
+      "what does jaanu mean"
+    ],
+    "answer": "Jaanu comes from 'Jaan', which means 'life' in Hindi, and 'Jaanu' is an affectionate way of saying 'my dear'. Every blood donation gives someone a chance at life, so it felt right to name the friendly heart of GoldenHour after it. I'm here to guide you with warmth and care.",
+    "answer_short": "Jaanu comes from 'Jaan', meaning 'life'. Donating blood is all about giving life, so I'm the caring heart of GoldenHour, here whenever you need me.",
+    "links": []
+  },
+  {
+    "id": "about-3",
+    "category": "about",
+    "roles": [
+      "donor",
+      "hospital",
+      "admin"
+    ],
+    "question": "What is GoldenHour?",
+    "keywords": [
+      "goldenhour",
+      "platform",
+      "what is",
+      "about"
+    ],
+    "answer": "GoldenHour connects volunteer donors with hospitals during urgent blood needs. When a hospital posts an urgent blood request, eligible donors nearby are alerted, and those who confirm go to the hospital while everyone else is updated as soon as the need is met.",
+    "answer_short": "GoldenHour connects verified hospitals with nearby eligible blood donors during urgent needs.",
+    "links": [
+      {
+        "label": "FAQ",
+        "url": "/faq"
+      }
+    ]
+  },
+  {
+    "id": "donation-1",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "I donated blood last month. Can I donate again now?",
+    "keywords": [
+      "donated",
+      "again",
+      "last month",
+      "gap",
+      "interval",
+      "cooldown"
+    ],
+    "answer": "No. Your body needs time to rebuild iron stores: about 90 days for men and 120 days for women. Donating earlier can leave you weak or anaemic and blood banks will turn you away. Enter your last donation date in GoldenHour and we show your next eligible date and pause alerts until then. The blood bank's screening staff make the final decision.",
+    "links": [
+      {
+        "label": "Update Profile",
+        "url": "/donor/profile"
+      }
+    ]
+  },
+  {
+    "id": "donation-2",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "How many times a year can I donate?",
+    "keywords": [
+      "times",
+      "year",
+      "frequency",
+      "how often"
+    ],
+    "answer": "Usually 3 to 4 whole-blood donations per year, spaced by the cooldown period (90 days for men, 120 days for women). The blood bank's screening staff make the final decision.",
+    "links": []
+  },
+  {
+    "id": "donation-3",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "Can I donate platelets more often?",
+    "keywords": [
+      "platelets",
+      "platelet donation",
+      "apheresis"
+    ],
+    "answer": "Platelet donation can have a shorter gap because your red cells are returned. The blood bank tells you the specific rule for your situation.",
+    "links": []
+  },
+  {
+    "id": "donation-4",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "What are the age and weight limits?",
+    "keywords": [
+      "age",
+      "weight",
+      "limits",
+      "minimum",
+      "maximum",
+      "kg"
+    ],
+    "answer": "GoldenHour alerts donors aged 18 to 65 weighing at least 50 kg. Blood banks may differ slightly; the medical officer decides on the day. The blood bank's screening staff make the final decision.",
+    "links": [
+      {
+        "label": "Eligibility Checker",
+        "url": "/eligibility"
+      }
+    ]
+  },
+  {
+    "id": "donation-5",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "What haemoglobin level is needed?",
+    "keywords": [
+      "haemoglobin",
+      "hemoglobin",
+      "hb",
+      "blood count"
+    ],
+    "answer": "Around 12.5 g/dL or higher, checked on the spot at the blood bank. Low haemoglobin is common and often improves with iron-rich food. The blood bank's screening staff make the final decision.",
+    "links": []
+  },
+  {
+    "id": "donation-6",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "Which conditions permanently prevent donation?",
+    "keywords": [
+      "permanent",
+      "prevent",
+      "conditions",
+      "hiv",
+      "hepatitis",
+      "disqualify"
+    ],
+    "answer": "Confirmed HIV, hepatitis B or C, certain chronic heart, kidney, liver or bleeding disorders, some cancers, or anything that makes donating unsafe for you. You can still help by sharing genuine requests. The blood bank's screening staff make the final decision.",
+    "links": []
+  },
+  {
+    "id": "health-1",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "I have a cold or fever. Can I donate?",
+    "keywords": [
+      "cold",
+      "fever",
+      "sick",
+      "flu",
+      "cough"
+    ],
+    "answer": "No. Wait until you have been free of symptoms and feel completely well, usually a week or two. The blood bank's screening staff make the final decision.",
+    "links": []
+  },
+  {
+    "id": "health-2",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "I am taking antibiotics.",
+    "keywords": [
+      "antibiotics",
+      "medicine",
+      "medication"
+    ],
+    "answer": "Wait until the course is finished and you have recovered. Tell the staff about any other medicines. The blood bank's screening staff make the final decision.",
+    "links": []
+  },
+  {
+    "id": "health-3",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "I have a tattoo or piercing.",
+    "keywords": [
+      "tattoo",
+      "piercing",
+      "ink"
+    ],
+    "answer": "There is usually a waiting period of several months. Ask the blood bank for the exact time. The blood bank's screening staff make the final decision.",
+    "links": []
+  },
+  {
+    "id": "health-4",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "I had dental work.",
+    "keywords": [
+      "dental",
+      "teeth",
+      "extraction",
+      "dentist"
+    ],
+    "answer": "Minor work usually needs a short wait; extractions or surgery may need longer. Ask the blood bank for the specific rule. The blood bank's screening staff make the final decision.",
+    "links": []
+  },
+  {
+    "id": "health-5",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "I am pregnant or breastfeeding.",
+    "keywords": [
+      "pregnant",
+      "pregnancy",
+      "breastfeeding",
+      "nursing"
+    ],
+    "answer": "Not while pregnant; wait as advised after delivery and while breastfeeding. The blood bank's screening staff make the final decision.",
+    "links": []
+  },
+  {
+    "id": "health-6",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "Can I donate during my period?",
+    "keywords": [
+      "period",
+      "menstruation",
+      "menstrual"
+    ],
+    "answer": "Not automatically barred if you feel well. Wait if bleeding is heavy or you feel weak. The blood bank's screening staff make the final decision.",
+    "links": []
+  },
+  {
+    "id": "health-7",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "I have diabetes, blood pressure or thyroid issues.",
+    "keywords": [
+      "diabetes",
+      "blood pressure",
+      "thyroid",
+      "bp",
+      "sugar"
+    ],
+    "answer": "It depends on the condition, treatment and control. Do not assume you cannot donate; ask the medical officer. The blood bank's screening staff make the final decision.",
+    "links": []
+  },
+  {
+    "id": "health-8",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "Can I donate after a vaccination?",
+    "keywords": [
+      "vaccination",
+      "vaccine",
+      "covid vaccine",
+      "immunization"
+    ],
+    "answer": "Short waiting periods apply and depend on the vaccine. Tell the staff which one and when. The blood bank's screening staff make the final decision.",
+    "links": []
+  },
+  {
+    "id": "health-9",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "Is there a risk of catching a disease from donating?",
+    "keywords": [
+      "risk",
+      "disease",
+      "infection",
+      "safe",
+      "needle"
+    ],
+    "answer": "Licensed blood banks use sterile single-use equipment for every donation. The needle and bag are opened in front of you and disposed of after use. There is no risk of catching a disease from donating at a licensed facility.",
+    "links": []
+  },
+  {
+    "id": "before-1",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "What should I do before donating?",
+    "keywords": [
+      "before",
+      "prepare",
+      "preparation",
+      "eat",
+      "drink"
+    ],
+    "answer": "Eat a proper meal, drink water, sleep well, avoid alcohol the day before, and carry a photo ID. Avoid fatty food right before the donation.",
+    "links": []
+  },
+  {
+    "id": "before-2",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "What should I do after donating?",
+    "keywords": [
+      "after",
+      "afterwards",
+      "post donation",
+      "recovery"
+    ],
+    "answer": "Rest 10 to 15 minutes, take the refreshment offered, drink fluids, avoid heavy exercise that day, and eat iron-rich food like spinach, lentils and jaggery.",
+    "links": []
+  },
+  {
+    "id": "before-3",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "How long does it take?",
+    "keywords": [
+      "long",
+      "time",
+      "duration",
+      "minutes"
+    ],
+    "answer": "The blood draw takes about 8 to 10 minutes and the whole visit is usually under an hour. Plasma is replaced in a day or two, red cells over some weeks.",
+    "links": []
+  },
+  {
+    "id": "before-4",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "Is blood donation safe?",
+    "keywords": [
+      "safe",
+      "safety",
+      "sterile"
+    ],
+    "answer": "Yes. Licensed blood banks use sterile single-use equipment and test every donation. Side effects are rare and usually mild (light-headedness, slight bruising).",
+    "links": []
+  },
+  {
+    "id": "app-1",
+    "category": "app",
+    "roles": [
+      "donor",
+      "hospital"
+    ],
+    "question": "How does GoldenHour work?",
+    "keywords": [
+      "how",
+      "work",
+      "process",
+      "flow"
+    ],
+    "answer": "A hospital posts an urgent blood request, compatible and eligible donors nearby are alerted by email, and the first donors to accept confirm the units. Everyone else is told the request is filled.",
+    "links": [
+      {
+        "label": "FAQ",
+        "url": "/faq"
+      }
+    ]
+  },
+  {
+    "id": "app-2",
+    "category": "app",
+    "roles": [
+      "donor"
+    ],
+    "question": "Who can see my phone number and location?",
+    "keywords": [
+      "privacy",
+      "phone",
+      "location",
+      "see",
+      "visible"
+    ],
+    "answer": "Hospitals never see your exact location, only an approximate distance. Your name and phone number are shown to the hospital only after you accept a request. Admins can see your data only with a logged reason.",
+    "links": []
+  },
+  {
+    "id": "app-3",
+    "category": "app",
+    "roles": [
+      "donor"
+    ],
+    "question": "Why am I not getting alerts?",
+    "keywords": [
+      "alerts",
+      "notifications",
+      "not getting",
+      "no alert",
+      "not receiving"
+    ],
+    "answer": "Check your dashboard checklist: availability on, location shared, health declaration accepted, not in the cooldown period, within the age and weight limits, and a blood group that matches the request. Also check that your email is verified.",
+    "links": [
+      {
+        "label": "Dashboard",
+        "url": "/donor"
+      },
+      {
+        "label": "Profile",
+        "url": "/donor/profile"
+      }
+    ]
+  },
+  {
+    "id": "app-4",
+    "category": "app",
+    "roles": [
+      "donor"
+    ],
+    "question": "I accepted but can no longer go.",
+    "keywords": [
+      "accepted",
+      "cancel",
+      "withdraw",
+      "can't go",
+      "cannot go"
+    ],
+    "answer": "Please withdraw as soon as possible through your My Responses page so the hospital can find another donor. If you have the hospital's contact, let them know directly too.",
+    "links": [
+      {
+        "label": "My Responses",
+        "url": "/donor/responses"
+      }
+    ]
+  },
+  {
+    "id": "app-5",
+    "category": "app",
+    "roles": [
+      "donor",
+      "hospital"
+    ],
+    "question": "Does GoldenHour replace the blood bank's checks?",
+    "keywords": [
+      "replace",
+      "blood bank",
+      "checks",
+      "screening"
+    ],
+    "answer": "No. GoldenHour connects donors to requests, but the blood bank's medical officer decides on the day whether a donor can donate. Every donation is screened and tested.",
+    "links": []
+  },
+  {
+    "id": "app-6",
+    "category": "app",
+    "roles": [
+      "donor"
+    ],
+    "question": "How do I change my blood group?",
+    "keywords": [
+      "change",
+      "blood group",
+      "update",
+      "wrong blood"
+    ],
+    "answer": "Go to your Profile page and update your blood group. Make sure it matches your blood bank card or a recent test. An incorrect blood group can cause dangerous mismatches.",
+    "links": [
+      {
+        "label": "Profile",
+        "url": "/donor/profile"
+      }
+    ]
+  },
+  {
+    "id": "app-7",
+    "category": "app",
+    "roles": [
+      "donor"
+    ],
+    "question": "How do I delete my account?",
+    "keywords": [
+      "delete",
+      "account",
+      "remove",
+      "deactivate"
+    ],
+    "answer": "Go to Account settings and choose Delete Account. You will need to confirm with your password. This action is permanent and your data will be removed.",
+    "links": [
+      {
+        "label": "Account",
+        "url": "/donor/profile#account"
+      }
+    ]
+  },
+  {
+    "id": "app-8",
+    "category": "app",
+    "roles": [
+      "donor",
+      "hospital"
+    ],
+    "question": "I forgot my password.",
+    "keywords": [
+      "forgot",
+      "password",
+      "reset",
+      "login"
+    ],
+    "answer": "On the login page, click 'Forgot Password'. Enter your email and we will send a reset link. The link expires in 30 minutes. If it does not arrive, check your spam folder.",
+    "links": [
+      {
+        "label": "Login",
+        "url": "/login"
+      }
+    ]
+  },
+  {
+    "id": "app-9",
+    "category": "app",
+    "roles": [
+      "donor"
+    ],
+    "question": "What happens after I accept a request?",
+    "keywords": [
+      "accept",
+      "after accept",
+      "next steps",
+      "commitment"
+    ],
+    "answer": "After you accept, the hospital sees your name and phone number so they can coordinate with you. Go to the hospital as soon as possible. The blood bank's screening staff do a final check on the day. If you cannot go, please withdraw from My Responses.",
+    "links": [
+      {
+        "label": "My Responses",
+        "url": "/donor/responses"
+      }
+    ]
+  },
+  {
+    "id": "app-10",
+    "category": "app",
+    "roles": [
+      "donor"
+    ],
+    "question": "How is my reliability score calculated?",
+    "keywords": [
+      "reliability",
+      "score",
+      "no show",
+      "rating"
+    ],
+    "answer": "Your reliability score starts at 100. It goes down when you accept a request but do not show up (no-show), and can recover as you complete future donations. A higher score means hospitals can trust your commitments.",
+    "links": [
+      {
+        "label": "Dashboard",
+        "url": "/donor"
+      }
+    ]
+  },
+  {
+    "id": "hospital-1",
+    "category": "hospital",
+    "roles": [
+      "hospital"
+    ],
+    "question": "How do I register my hospital?",
+    "keywords": [
+      "register",
+      "hospital",
+      "sign up",
+      "new hospital"
+    ],
+    "answer": "Click 'Register as Hospital' on the login page and fill in your hospital details including registration number, address and contact. An admin will review and verify your registration, usually within a few business days.",
+    "links": [
+      {
+        "label": "Register",
+        "url": "/register"
+      }
+    ]
+  },
+  {
+    "id": "hospital-2",
+    "category": "hospital",
+    "roles": [
+      "hospital"
+    ],
+    "question": "How do I post a blood request?",
+    "keywords": [
+      "post",
+      "request",
+      "create",
+      "new request",
+      "blood request"
+    ],
+    "answer": "Go to New Request, fill in the blood group, units needed, urgency and expiry. Once posted, eligible donors nearby are alerted. You can track responses on your dashboard.",
+    "links": [
+      {
+        "label": "New Request",
+        "url": "/hospital/create"
+      }
+    ]
+  },
+  {
+    "id": "hospital-3",
+    "category": "hospital",
+    "roles": [
+      "hospital"
+    ],
+    "question": "Why was my hospital not approved?",
+    "keywords": [
+      "not approved",
+      "rejected",
+      "rejection",
+      "reason"
+    ],
+    "answer": "Check your profile page for the rejection reason. Common reasons include an invalid registration number, incomplete address, or duplicate registration. Correct the issues and contact support for re-review.",
+    "links": [
+      {
+        "label": "Profile",
+        "url": "/hospital/profile"
+      }
+    ]
+  },
+  {
+    "id": "hospital-4",
+    "category": "hospital",
+    "roles": [
+      "hospital"
+    ],
+    "question": "How many donors accepted my request?",
+    "keywords": [
+      "donors accepted",
+      "how many",
+      "responses",
+      "accepted"
+    ],
+    "answer": "Check your dashboard or the request tracker to see how many donors have accepted. You can see each donor's name and contact once they accept.",
+    "links": [
+      {
+        "label": "Dashboard",
+        "url": "/hospital"
+      }
+    ]
+  },
+  {
+    "id": "hospital-5",
+    "category": "hospital",
+    "roles": [
+      "hospital"
+    ],
+    "question": "Why was my request not matched?",
+    "keywords": [
+      "not matched",
+      "no donors",
+      "no response",
+      "unmatched"
+    ],
+    "answer": "Possible reasons: no eligible donors with that blood group are near your hospital, donors are in cooldown, or your request expired before anyone accepted. Try extending the expiry or check that your hospital location is correct.",
+    "links": [
+      {
+        "label": "Dashboard",
+        "url": "/hospital"
+      }
+    ]
+  },
+  {
+    "id": "hospital-6",
+    "category": "hospital",
+    "roles": [
+      "hospital"
+    ],
+    "question": "How long until my request expires?",
+    "keywords": [
+      "expires",
+      "expiry",
+      "deadline",
+      "time left"
+    ],
+    "answer": "You set the expiry when creating the request. Check your dashboard to see the remaining time. Once expired, the request is closed and no more donors can accept.",
+    "links": [
+      {
+        "label": "Dashboard",
+        "url": "/hospital"
+      }
+    ]
+  },
+  {
+    "id": "hospital-7",
+    "category": "hospital",
+    "roles": [
+      "hospital"
+    ],
+    "question": "Can I cancel a request?",
+    "keywords": [
+      "cancel",
+      "request",
+      "remove",
+      "close"
+    ],
+    "answer": "Yes. Go to your request tracker and click Cancel. Donors who already accepted will be notified that the request was cancelled.",
+    "links": [
+      {
+        "label": "History",
+        "url": "/hospital/history"
+      }
+    ]
+  },
+  {
+    "id": "admin-1",
+    "category": "admin",
+    "roles": [
+      "admin"
+    ],
+    "question": "How do I verify a hospital?",
+    "keywords": [
+      "verify",
+      "hospital",
+      "approve",
+      "review"
+    ],
+    "answer": "Go to the Hospitals page in the admin console, click on the pending hospital, review the details and registration number, then click Verify or Reject with a reason.",
+    "links": [
+      {
+        "label": "Hospitals",
+        "url": "/admin/hospitals"
+      }
+    ]
+  },
+  {
+    "id": "admin-2",
+    "category": "admin",
+    "roles": [
+      "admin"
+    ],
+    "question": "How do I check the email budget?",
+    "keywords": [
+      "email",
+      "budget",
+      "brevo",
+      "quota",
+      "limit"
+    ],
+    "answer": "Go to the Email page in the admin console. It shows the daily budget, usage, and health status of the email service.",
+    "links": [
+      {
+        "label": "Email",
+        "url": "/admin/email"
+      }
+    ]
+  },
+  {
+    "id": "admin-3",
+    "category": "admin",
+    "roles": [
+      "admin"
+    ],
+    "question": "Why did an email fail?",
+    "keywords": [
+      "email",
+      "failed",
+      "bounce",
+      "error",
+      "outbox"
+    ],
+    "answer": "Check the Email outbox in the admin console. It shows the status and error message for each email. Common reasons: invalid address, daily limit reached, or the email service is down.",
+    "links": [
+      {
+        "label": "Email",
+        "url": "/admin/email"
+      }
+    ]
+  },
+  {
+    "id": "admin-4",
+    "category": "admin",
+    "roles": [
+      "admin"
+    ],
+    "question": "How do I import donors or hospitals from a CSV?",
+    "keywords": [
+      "csv",
+      "import",
+      "bulk",
+      "upload"
+    ],
+    "answer": "Go to CSV Import in the admin console. Download the template, fill in the data, upload the CSV, preview the results, then commit the import.",
+    "links": [
+      {
+        "label": "CSV Import",
+        "url": "/admin/import"
+      }
+    ]
+  },
+  {
+    "id": "app-11",
+    "category": "app",
+    "roles": [
+      "donor",
+      "hospital"
+    ],
+    "question": "How do I change my password?",
+    "keywords": [
+      "change password",
+      "update password",
+      "new password"
+    ],
+    "answer": "Go to your Account tab in your profile and choose Change Password. Enter your current password and the new one.",
+    "links": [
+      {
+        "label": "Account",
+        "url": "/donor/profile#account"
+      }
+    ]
+  },
+  {
+    "id": "app-12",
+    "category": "app",
+    "roles": [
+      "donor"
+    ],
+    "question": "How do I set my location?",
+    "keywords": [
+      "location",
+      "set location",
+      "share location",
+      "gps"
+    ],
+    "answer": "Go to your Profile page and click Set Location. You can use your device's GPS or search for an address. Your exact location is never shown to hospitals; they only see an approximate distance.",
+    "links": [
+      {
+        "label": "Profile Location",
+        "url": "/donor/profile#location"
+      }
+    ]
+  },
+  {
+    "id": "donation-7",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "What blood groups are compatible?",
+    "keywords": [
+      "compatible",
+      "blood group",
+      "match",
+      "type",
+      "universal"
+    ],
+    "answer": "Blood group compatibility is complex. O- is the universal donor for red cells, AB+ is the universal recipient. The blood bank handles cross-matching. GoldenHour alerts donors whose blood group matches the request or is a compatible type.",
+    "links": [
+      {
+        "label": "Eligibility",
+        "url": "/eligibility"
+      }
+    ]
+  },
+  {
+    "id": "app-13",
+    "category": "app",
+    "roles": [
+      "donor",
+      "hospital",
+      "admin"
+    ],
+    "question": "Is my data safe?",
+    "keywords": [
+      "data",
+      "privacy",
+      "safe",
+      "security",
+      "gdpr"
+    ],
+    "answer": "GoldenHour stores only the data needed to match donors to requests. Passwords are hashed, sessions are encrypted, and admin access to personal data is logged. You can export or delete your data from your Account page.",
+    "links": []
+  },
+  {
+    "id": "app-14",
+    "category": "app",
+    "roles": [
+      "donor"
+    ],
+    "question": "What is the alert radius?",
+    "keywords": [
+      "radius",
+      "alert radius",
+      "distance",
+      "km",
+      "range"
+    ],
+    "answer": "The alert radius controls how far away a blood request can be for you to receive an alert. The default is 25 km. You can change it in your profile settings. A larger radius means more alerts but possibly longer travel.",
+    "links": [
+      {
+        "label": "Alert Preferences",
+        "url": "/donor/profile#preferences"
+      }
+    ]
+  },
+  {
+    "id": "donation-8",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "Can I donate if I had surgery recently?",
+    "keywords": [
+      "surgery",
+      "operation",
+      "recent surgery"
+    ],
+    "answer": "It depends on the type of surgery and how long ago it was. Generally, minor surgery needs a few weeks and major surgery needs several months. Ask the blood bank's medical officer. The blood bank's screening staff make the final decision.",
+    "links": []
+  },
+  {
+    "id": "donation-9",
+    "category": "donation",
+    "roles": [
+      "donor"
+    ],
+    "question": "Can I donate if I traveled abroad recently?",
+    "keywords": [
+      "travel",
+      "abroad",
+      "malaria",
+      "foreign"
+    ],
+    "answer": "Some destinations carry a waiting period for malaria or other infections. Tell the blood bank where you traveled and when. The blood bank's screening staff make the final decision.",
+    "links": []
+  }
+]

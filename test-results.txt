@@ -1,0 +1,83 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< com.lifelink:lifelink >------------------------
+[INFO] Building lifelink 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lifelink ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 13 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ lifelink ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 114 source files with javac [debug release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/Mastan Shaik/OneDrive/Desktop/Blood or Organ Donor System/backend/src/main/java/com/lifelink/service/DonationLifecycleService.java:[64,28] the switch expression does not cover all possible input values
+[ERROR] /C:/Users/Mastan Shaik/OneDrive/Desktop/Blood or Organ Donor System/backend/src/main/java/com/lifelink/email/EmailScheduler.java:[63,51] method findPendingEmailsOrderedByPriority in interface com.lifelink.repository.EmailOutboxRepository cannot be applied to given types;
+  required: com.lifelink.entity.EmailStatus,java.time.LocalDateTime
+  found:    com.lifelink.entity.EmailStatus
+  reason: actual and formal argument lists differ in length
+[INFO] 2 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.514 s
+[INFO] Finished at: 2026-11-03T00:49:28+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project lifelink: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/Mastan Shaik/OneDrive/Desktop/Blood or Organ Donor System/backend/src/main/java/com/lifelink/service/DonationLifecycleService.java:[64,28] the switch expression does not cover all possible input values
+[ERROR] /C:/Users/Mastan Shaik/OneDrive/Desktop/Blood or Organ Donor System/backend/src/main/java/com/lifelink/email/EmailScheduler.java:[63,51] method findPendingEmailsOrderedByPriority in interface com.lifelink.repository.EmailOutboxRepository cannot be applied to given types;
+[ERROR]   required: com.lifelink.entity.EmailStatus,java.time.LocalDateTime
+[ERROR]   found:    com.lifelink.entity.EmailStatus
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
+> frontend@0.0.0 build
+> vite build
+
+[36mvite v8.3.4 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 2491 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             1.02 kB │ gzip:   0.49 kB
+dist/assets/leaflet-CcXJxNtP.css           14.80 kB │ gzip:   6.31 kB
+dist/assets/index-DFZxqiwg.css             33.82 kB │ gzip:   6.49 kB
+dist/assets/bloodGroup-C1PqDs-v.js          0.16 kB │ gzip:   0.12 kB
+dist/assets/clock-B1djWHM_.js               0.20 kB │ gzip:   0.19 kB
+dist/assets/usePolling-BA74DMiD.js          0.26 kB │ gzip:   0.20 kB
+dist/assets/refresh-cw-CDUJNWU4.js          0.36 kB │ gzip:   0.25 kB
+dist/assets/phone-nKtYbL-9.js               0.36 kB │ gzip:   0.25 kB
+dist/assets/utils-DcwzWZyh.js               0.57 kB │ gzip:   0.37 kB
+dist/assets/Settings-ByHx0ai_.js            0.67 kB │ gzip:   0.36 kB
+dist/assets/MapView-GkVwkp6l.js             1.39 kB │ gzip:   0.78 kB
+dist/assets/RequestHistory-CRUzYQMv.js      1.75 kB │ gzip:   0.77 kB
+dist/assets/MyResponses-B3AjN00z.js         1.83 kB │ gzip:   0.79 kB
+dist/assets/Account-BcjCJ5L9.js             2.00 kB │ gzip:   0.91 kB
+dist/assets/AdminLayout-BjW11ckg.js         2.56 kB │ gzip:   0.87 kB
+dist/assets/createLucideIcon-BJnthIGb.js    3.08 kB │ gzip:   1.48 kB
+dist/assets/Profile-CIVPytw-.js             3.56 kB │ gzip:   1.32 kB
+dist/assets/Dashboard-8ivHmF2g.js           4.43 kB │ gzip:   1.28 kB
+dist/assets/RequestTracker-DnVxmzKS.js      5.94 kB │ gzip:   2.05 kB
+dist/assets/AdminEmail-BON68GWZ.js          5.99 kB │ gzip:   2.14 kB
+dist/assets/jsx-runtime-Dk72oS4N.js         8.77 kB │ gzip:   3.33 kB
+dist/assets/AdminConsole-BGjBccFJ.js        9.40 kB │ gzip:   3.07 kB
+dist/assets/CreateRequest-C5Rs-BPz.js      14.54 kB │ gzip:   3.89 kB
+dist/assets/NearbyRequests-CpgMbmZy.js     16.33 kB │ gzip:   5.09 kB
+dist/assets/Dashboard-BrE3BpGw.js          17.07 kB │ gzip:   4.79 kB
+dist/assets/Profile-DmELc50p.js            38.71 kB │ gzip:  10.46 kB
+dist/assets/proxy-CNlkvDLU.js             131.26 kB │ gzip:  43.16 kB
+dist/assets/leaflet-DKErxmOa.js           152.60 kB │ gzip:  44.74 kB
+dist/assets/index-COTzRsox.js             410.65 kB │ gzip: 119.94 kB
+
+[32m✓ built in 3.08s[39m

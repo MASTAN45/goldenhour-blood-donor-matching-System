@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unsubscribe from Email Alerts - GoldenHour</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; margin: 0; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 500px; margin: 50px auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #dc2626; margin-top: 0; }
+        .button { display: inline-block; padding: 12px 24px; background: #dc2626; color: white; text-decoration: none; border-radius: 6px; border: none; cursor: pointer; font-size: 16px; }
+        .button:hover { background: #b91c1c; }
+        .secondary { background: #6b7280; }
+        .secondary:hover { background: #4b5563; }
+        .success { background: #10b981; padding: 15px; border-radius: 6px; color: white; margin-bottom: 20px; }
+        .info { background: #3b82f6; padding: 15px; border-radius: 6px; color: white; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Unsubscribe from Email Alerts</h1>
+        
+        <div th:if="${alreadyUnsubscribed}" class="info">
+            <p><strong>You are already unsubscribed</strong></p>
+            <p>The email address <strong th:text="${email}"></strong> will not receive blood request alerts.</p>
+        </div>
+        
+        <div th:unless="${alreadyUnsubscribed}">
+            <p>You are about to unsubscribe the email address <strong th:text="${email}"></strong> from receiving blood request alerts.</p>
+            <p>You will no longer be notified when urgent blood requests are posted near you.</p>
+            <p>You can re-enable email alerts anytime from your account settings.</p>
+            
+            <form id="unsubscribeForm" method="post" action="/unsubscribe">
+                <input type="hidden" name="token" th:value="${token}">
+                <button type="submit" class="button">Unsubscribe</button>
+                <a href="/" class="button secondary" style="margin-left: 10px;">Cancel</a>
+            </form>
+        </div>
+        
+        <p style="margin-top: 30px; font-size: 14px; color: #666;">
+            GoldenHour &copy; 2026 | Urgent blood donor coordination for India
+        </p>
+    </div>
+    
+    <script th:unless="${alreadyUnsubscribed}">
+        document.getElementById('unsubscribeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            fetch('/unsubscribe?' + new URLSearchParams(formData), { method: 'POST' })
+                .then(res => res.text())
+                .then(data => {
+                    if (data === 'success') {
+                        document.querySelector('.container').innerHTML = 
+                            '<h1>Unsubscribed</h1>' +
+                            '<div class="success"><p>You have been unsubscribed from email alerts.</p></div>' +
+                            '<p>You can re-enable alerts anytime from your account settings.</p>' +
+                            '<a href="/" class="button">Back to Home</a>';
+                    }
+                });
+        });
+    </script>
+</body>
+</html>
