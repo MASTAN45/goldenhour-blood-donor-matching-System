@@ -1,5 +1,5 @@
-﻿// Build-time validation: VITE_API_URL must be set
-if (!import.meta.env.VITE_API_URL) {
+// Build-time validation: VITE_API_URL must be set
+if (!import.meta.env.VITE_API_URL && import.meta.env.MODE !== 'test') {
   throw new Error(
     'VITE_API_URL environment variable is required for production build.\n' +
     'Set it to your backend API URL (e.g., https://goldenhour-backend.onrender.com/api/v1)'
