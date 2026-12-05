@@ -6,7 +6,7 @@ MODIFY COLUMN status ENUM('NOTIFIED', 'ACCEPTED', 'DECLINED', 'AUTO_CLOSED', 'CO
 
 -- Step 2: Add active_flag generated column for unique active commitment constraint
 ALTER TABLE donor_responses 
-ADD COLUMN active_flag TINYINT GENERATED ALWAYS AS (CASE WHEN status = 'ACCEPTED' THEN 1 ELSE NULL END) STORED;
+ADD COLUMN active_flag TINYINT GENERATED ALWAYS AS (CASE WHEN status = 'ACCEPTED' THEN 1 ELSE NULL END) VIRTUAL;
 
 -- Step 3: Enforce one active commitment per donor (database-level guard)
 ALTER TABLE donor_responses 
@@ -27,7 +27,7 @@ ADD COLUMN name_normalised VARCHAR(255) GENERATED ALWAYS AS (
         '(', ''), ')', ''), '[', ''), ']', ''), '{', ''),
         '}', ''), '/', ''), '\\', ''), '&', ''), '+', '')
     )
-) STORED;
+) VIRTUAL;
 
 -- Step 6: Enforce unique normalised hospital names per city (database-level guard)
 ALTER TABLE hospitals 
