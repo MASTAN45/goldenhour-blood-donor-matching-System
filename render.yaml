@@ -2,8 +2,8 @@
   - type: web
     name: goldenhour-backend
     runtime: docker
-    dockerContext: backend
-    dockerfilePath: Dockerfile
+    dockerContext: .
+    dockerfilePath: backend/Dockerfile
     region: singapore
     plan: free
     autoDeploy: true
