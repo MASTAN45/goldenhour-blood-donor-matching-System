@@ -1,4 +1,4 @@
-﻿package com.lifelink.chat;
+package com.lifelink.chat;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
