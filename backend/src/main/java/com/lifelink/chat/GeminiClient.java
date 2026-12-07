@@ -133,6 +133,10 @@ public class GeminiClient {
             } else {
                 lastError = "HTTP " + status;
             }
+            String responseBody = ex.getResponseBodyAsString();
+            if (responseBody != null && !responseBody.isEmpty()) {
+                log.warn("Gemini HTTP {} response: {}", status, responseBody);
+            }
             log.warn("Gemini startup check failed: {}", lastError);
         } catch (Exception e) {
             String msg = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
