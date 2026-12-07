@@ -1,4 +1,4 @@
-package com.lifelink.chat;
+﻿package com.lifelink.chat;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -73,7 +73,7 @@ public class GeminiClient {
         requestFactory.setReadTimeout(15000);
 
         restClient = RestClient.builder()
-            .baseUrl(targetBaseUrl + "/" + cleanModel)
+            .baseUrl(targetBaseUrl + "/" + cleanModel + ":")
             .requestFactory(requestFactory)
             .defaultHeader("x-goog-api-key", cleanKey)
             .defaultHeader("Content-Type", MediaType.APPLICATION_JSON_VALUE)
@@ -84,7 +84,7 @@ public class GeminiClient {
         checkFactory.setReadTimeout(5000);
 
         startupCheckClient = RestClient.builder()
-            .baseUrl(targetBaseUrl + "/" + cleanModel)
+            .baseUrl(targetBaseUrl + "/" + cleanModel + ":")
             .requestFactory(checkFactory)
             .defaultHeader("x-goog-api-key", cleanKey)
             .defaultHeader("Content-Type", MediaType.APPLICATION_JSON_VALUE)
@@ -108,7 +108,7 @@ public class GeminiClient {
             );
             String checkBody = objectMapper.writeValueAsString(checkPayload);
             var response = startupCheckClient.post()
-                .uri(":generateContent")
+                .uri("generateContent")
                 .body(checkBody)
                 .retrieve()
                 .toEntity(String.class);
@@ -161,7 +161,7 @@ public class GeminiClient {
     public String getLastError() { return lastError; }
 
     /**
-     * Ask Gemini. Only the question text is sent — never names, phones, emails, locations or profile data.
+     * Ask Gemini. Only the question text is sent â€” never names, phones, emails, locations or profile data.
      * Returns null on any error (caller falls back silently).
      */
     public String ask(String systemPrompt, String userQuestion) {
@@ -193,7 +193,7 @@ public class GeminiClient {
 
             String body = objectMapper.writeValueAsString(payload);
             String respBody = restClient.post()
-                .uri(":generateContent")
+                .uri("generateContent")
                 .body(body)
                 .retrieve()
                 .body(String.class);
