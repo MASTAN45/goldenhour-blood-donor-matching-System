@@ -34,7 +34,7 @@ public class DonorResponse {
     @Column(name = "eta_minutes")
     private Integer etaMinutes;
 
-    @Column(name = "distance_km")
+    @Column(name = "distance_km", columnDefinition = "decimal(6,2)")
     private Double distanceKm;
 
     @Column(name = "created_at", insertable = false, updatable = false)

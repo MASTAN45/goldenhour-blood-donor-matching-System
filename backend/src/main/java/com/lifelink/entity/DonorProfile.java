@@ -34,7 +34,7 @@ public class DonorProfile {
     @Column(name = "blood_group", nullable = false)
     private BloodGroup bloodGroup;
 
-    @Column(name = "weight_kg", nullable = false)
+    @Column(name = "weight_kg", nullable = false, columnDefinition = "decimal(5,2)")
     private Double weightKg;
 
     @Column(name = "last_donation_date")
