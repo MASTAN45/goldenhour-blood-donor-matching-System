@@ -22,7 +22,7 @@ public class EmailOutbox {
     private User user;
     
     @Enumerated(EnumType.STRING)
-    @Column(name = "email_type", nullable = false, length = 50)
+    @Column(name = "email_type", nullable = false, columnDefinition = "VARCHAR(50)")
     private EmailType emailType;
     
     @ManyToOne(fetch = FetchType.LAZY)
