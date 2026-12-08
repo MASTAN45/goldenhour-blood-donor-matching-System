@@ -47,7 +47,9 @@ public class DonorProfile {
     @Column(name = "health_declaration_ok")
     private boolean healthDeclarationOk = false;
 
+    @Column(columnDefinition = "decimal(10,8)")
     private Double latitude;
+    @Column(columnDefinition = "decimal(11,8)")
     private Double longitude;
     
     private String city;

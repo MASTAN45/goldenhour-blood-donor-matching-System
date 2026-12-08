@@ -42,10 +42,10 @@ public class BloodRequest {
     @Column(nullable = false)
     private Urgency urgency;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "decimal(10,8)")
     private Double latitude;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "decimal(11,8)")
     private Double longitude;
 
     @Builder.Default
