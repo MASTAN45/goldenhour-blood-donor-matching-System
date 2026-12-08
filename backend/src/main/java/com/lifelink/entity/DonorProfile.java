@@ -34,7 +34,7 @@ public class DonorProfile {
     @Column(name = "blood_group", nullable = false)
     private BloodGroup bloodGroup;
 
-    @Column(name = "weight_kg", nullable = false)
+    @Column(name = "weight_kg", nullable = false, columnDefinition = "decimal(5,2)")
     private Double weightKg;
 
     @Column(name = "last_donation_date")
@@ -47,7 +47,9 @@ public class DonorProfile {
     @Column(name = "health_declaration_ok")
     private boolean healthDeclarationOk = false;
 
+    @Column(columnDefinition = "decimal(10,8)")
     private Double latitude;
+    @Column(columnDefinition = "decimal(11,8)")
     private Double longitude;
     
     private String city;

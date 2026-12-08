@@ -1,6 +1,7 @@
 package com.lifelink.chat;
 
 import com.lifelink.chat.ChatDtos.*;
+import com.lifelink.service.AiUsageService;
 import com.lifelink.entity.User;
 import com.lifelink.repository.UserRepository;
 import com.lifelink.security.AuthUser;
@@ -28,18 +29,24 @@ public class ChatController {
     private final ChatService chatService;
     private final FaqEngine faqEngine;
     private final GeminiClient geminiClient;
+    private final AiUsageService aiUsageService;
     private final UserRepository userRepository;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private GeminiProxyClient proxyClient;
     private final ChatUnansweredRepository unansweredRepo;
     private final ChatFeedbackRepository feedbackRepo;
 
     public ChatController(ChatService chatService, FaqEngine faqEngine,
                           GeminiClient geminiClient,
+                          AiUsageService aiUsageService,
                           UserRepository userRepository,
                           ChatUnansweredRepository unansweredRepo,
                           ChatFeedbackRepository feedbackRepo) {
         this.chatService = chatService;
         this.faqEngine = faqEngine;
         this.geminiClient = geminiClient;
+        this.aiUsageService = aiUsageService;
         this.userRepository = userRepository;
         this.unansweredRepo = unansweredRepo;
         this.feedbackRepo = feedbackRepo;
@@ -84,14 +91,28 @@ public class ChatController {
     @GetMapping("/admin/chat/health")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Map<String, Object>> chatHealth(@AuthenticationPrincipal AuthUser authUser) {
-        return ResponseEntity.ok(Map.of(
-            "aiEnabled", geminiClient.isEnabled(),
-            "model", geminiClient.getModel() != null ? geminiClient.getModel() : "",
-            "reachable", geminiClient.isReachable(),
-            "callsToday", geminiClient.getCallsToday(),
-            "dailyCap", geminiClient.getDailyCap(),
-            "lastError", geminiClient.getLastError() != null ? geminiClient.getLastError() : ""
-        ));
+        var settings = aiUsageService.getSettings();
+        var todayUsage = aiUsageService.getTodayUsage();
+        
+        Map<String, Object> health = new java.util.HashMap<>();
+        health.put("aiEnabled", settings.getAiEnabled());
+        health.put("aiManuallyDisabled", settings.getAiManuallyDisabled());
+        health.put("faqEnabled", settings.getFaqEnabled());
+        health.put("aiAvailable", aiUsageService.isAiAvailable());
+        health.put("currentStatus", settings.getCurrentStatus());
+        health.put("model", geminiClient.getModel() != null ? geminiClient.getModel() : "");
+        health.put("proxyEnabled", proxyClient != null && proxyClient.isEnabled());
+        health.put("dailyTokenLimit", settings.getDailyTokenLimit());
+        health.put("tokensUsedToday", todayUsage.getTotalTokens());
+        health.put("remainingTokens", aiUsageService.getRemainingTokens());
+        health.put("usagePercentage", aiUsageService.getUsagePercentage());
+        health.put("requestsToday", todayUsage.getTotalRequests());
+        health.put("legacyDailyCap", geminiClient.getDailyCap());
+        health.put("dailyCap", geminiClient.getDailyCap()); // Backward compatibility
+        health.put("legacyCallsToday", geminiClient.getCallsToday());
+        health.put("lastError", settings.getLastError() != null ? settings.getLastError() : "");
+        
+        return ResponseEntity.ok(health);
     }
 
     @GetMapping("/admin/chat/unanswered")

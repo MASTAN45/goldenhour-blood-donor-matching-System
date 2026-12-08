@@ -34,7 +34,7 @@ public class DonorResponse {
     @Column(name = "eta_minutes")
     private Integer etaMinutes;
 
-    @Column(name = "distance_km")
+    @Column(name = "distance_km", columnDefinition = "decimal(6,2)")
     private Double distanceKm;
 
     @Column(name = "created_at", insertable = false, updatable = false)
@@ -43,6 +43,6 @@ public class DonorResponse {
     @Column(name = "updated_at", insertable = false, updatable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "active_flag", insertable = false, updatable = false)
-    private Integer activeFlag;
+    @Column(name = "active_flag", insertable = false, updatable = false, columnDefinition = "tinyint")
+    private Byte activeFlag; // VIRTUAL GENERATED: 1 if ACCEPTED, NULL otherwise
 }

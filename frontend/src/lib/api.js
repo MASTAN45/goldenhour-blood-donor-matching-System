@@ -339,7 +339,17 @@ export const admin = {
     apiClient(`/admin/chat/unanswered/${id}/resolve`, { method: 'POST' }),
   chatStats: () => apiClient('/admin/chat/stats'),
   chatHealth: () => apiClient('/admin/chat/health'),
-};
+
+
+  // AI Monitoring and Control
+  getAiStatus: () => apiClient('/admin/ai/status'),
+  getAiUsageToday: () => apiClient('/admin/ai/usage/today'),
+  getAiUsageHistory: (days = 30) => apiClient(`/admin/ai/usage/history?days=${days}`),
+  updateAiSettings: (settings) => apiClient('/admin/ai/settings', { 
+    method: 'PUT', 
+    body: JSON.stringify(settings) 
+  }),
+  resetAiQuota: () => apiClient('/admin/ai/usage/reset', { method: 'POST' }),};
 
 export const chat = {
   send: (message) =>

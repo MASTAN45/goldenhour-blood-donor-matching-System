@@ -40,10 +40,10 @@ public class Hospital {
     @Builder.Default
     private String country = "India";
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "decimal(10,8)")
     private Double latitude;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "decimal(11,8)")
     private Double longitude;
 
     @Column(nullable = false)
