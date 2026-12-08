@@ -4,6 +4,7 @@ import com.lifelink.chat.ChatDtos.*;
 import com.lifelink.entity.*;
 import com.lifelink.repository.*;
 import com.lifelink.service.CompatibilityService;
+import com.lifelink.service.AiUsageService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +24,11 @@ public class ChatService {
 
     private final FaqEngine faqEngine;
     private final GeminiClient geminiClient;
+    private final AiUsageService aiUsageService;
     private final ChatUnansweredRepository unansweredRepo;
+
+    @Autowired(required = false)
+    private GeminiProxyClient proxyClient;
     private final ChatFeedbackRepository feedbackRepo;
     private final DonorProfileRepository donorRepo;
     private final HospitalRepository hospitalRepo;
@@ -63,6 +68,7 @@ public class ChatService {
         "You can also call 112 or go to the nearest hospital. You are not alone and help is available.";
 
     public ChatService(FaqEngine faqEngine, GeminiClient geminiClient,
+                       AiUsageService aiUsageService,
                        ChatUnansweredRepository unansweredRepo, ChatFeedbackRepository feedbackRepo,
                        DonorProfileRepository donorRepo, HospitalRepository hospitalRepo,
                        DonorResponseRepository donorResponseRepo, BloodRequestRepository bloodRequestRepo,
@@ -70,6 +76,7 @@ public class ChatService {
                        CompatibilityService compatibilityService) {
         this.faqEngine = faqEngine;
         this.geminiClient = geminiClient;
+        this.aiUsageService = aiUsageService;
         this.unansweredRepo = unansweredRepo;
         this.feedbackRepo = feedbackRepo;
         this.donorRepo = donorRepo;
@@ -101,19 +108,21 @@ public class ChatService {
         ChatResponse personal = runInReadTx(() -> checkPersonal(msgId, msgLower, user, role));
         if (personal != null) return personal;
 
-        // 4. FAQ
-        FaqEngine.FaqMatch match = faqEngine.findBest(message, role);
-        if (match != null && match.score() >= 3) {
-            List<String> related = faqEngine.getRelated(match.entry(), role, 3);
-            List<ActionChip> actions = new ArrayList<>();
-            if (match.entry().links() != null) {
-                match.entry().links().forEach(l -> actions.add(new ActionChip(l.label(), l.url())));
+        // 4. FAQ (only if enabled)
+        if (aiUsageService.isFaqEnabled()) {
+            FaqEngine.FaqMatch match = faqEngine.findBest(message, role);
+            if (match != null && match.score() >= 3) {
+                List<String> related = faqEngine.getRelated(match.entry(), role, 3);
+                List<ActionChip> actions = new ArrayList<>();
+                if (match.entry().links() != null) {
+                    match.entry().links().forEach(l -> actions.add(new ActionChip(l.label(), l.url())));
+                }
+                return new ChatResponse(msgId, match.entry().answer(), "faq", related, actions,
+                        match.entry().answerShort(), match.entry().id());
             }
-            return new ChatResponse(msgId, match.entry().answer(), "faq", related, actions,
-                    match.entry().answerShort(), match.entry().id());
         }
 
-        // 5. OPTIONAL AI FALLBACK (Gemini free tier — question text only, no PII)
+        // 5. OPTIONAL AI FALLBACK (Gemini free tier ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â question text only, no PII)
         if (geminiClient.isEnabled()) {
             String systemPrompt = buildSystemPrompt();
             String aiReply = geminiClient.ask(systemPrompt, message);
@@ -149,7 +158,7 @@ public class ChatService {
         });
     }
 
-    // ─── Emergency detection ──────────────────────────
+    // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Emergency detection ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
     private ChatResponse checkEmergency(String msgId, String msgLower) {
         boolean isMental = false;
         boolean isEmergency = false;
@@ -168,7 +177,7 @@ public class ChatService {
         return new ChatResponse(msgId, reply, "emergency", List.of(), List.of());
     }
 
-    // ─── Personal answers ─────────────────────────────
+    // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Personal answers ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
     private ChatResponse checkPersonal(String msgId, String msgLower, User user, String role) {
         if ("DONOR".equals(role)) {
             if (containsAny(msgLower, "when can i donate", "next donation", "donate again", "donate next"))
@@ -716,7 +725,7 @@ public class ChatService {
         }
     }
 
-    // ─── Helpers ──────────────────────────────────────
+    // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Helpers ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
 
     private List<String> findMissingProfileFields(DonorProfile donor) {
         List<String> missing = new ArrayList<>();
