@@ -43,6 +43,6 @@ public class DonorResponse {
     @Column(name = "updated_at", insertable = false, updatable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "active_flag", insertable = false, updatable = false)
-    private Integer activeFlag;
+    @Column(name = "active_flag", insertable = false, updatable = false, columnDefinition = "tinyint")
+    private Byte activeFlag; // VIRTUAL GENERATED: 1 if ACCEPTED, NULL otherwise
 }
