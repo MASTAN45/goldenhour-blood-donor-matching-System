@@ -12,6 +12,7 @@ public interface HospitalRepository extends JpaRepository<Hospital, Long> {
     Optional<Hospital> findFirstByUser_Id(Long userId);
     Optional<Hospital> findByRegistrationNo(String registrationNo);
     boolean existsByRegistrationNo(String registrationNo);
+        Optional<Hospital> findByNameAndCity(String name, String city);
     boolean existsByNameIgnoreCaseAndCityIgnoreCase(String name, String city);
     boolean existsByNameIgnoreCaseAndCityIgnoreCaseAndIdNot(String name, String city, Long id);
     boolean existsByPhoneAndIdNot(String phone, Long id);
