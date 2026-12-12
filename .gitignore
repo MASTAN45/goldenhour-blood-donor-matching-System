@@ -32,3 +32,7 @@ backups/
 powershell.cmd
 coverage/
 *.bundle
+
+test-out.txt
+test-err.txt
+

@@ -124,6 +124,6 @@ public class RegistrationAndAcceptSmokeTest {
         // Verify acceptance and active_flag was generated
         DonorResponse accepted = donorResponseRepository.findById(response.getId()).orElseThrow();
         assertThat(accepted.getStatus()).isEqualTo(DonorResponseStatus.ACCEPTED);
-        assertThat(accepted.getActiveFlag()).isEqualTo(1); // Generated column for ACCEPTED status
+        assertThat(((Number) accepted.getActiveFlag()).intValue()).isEqualTo(1); // Generated column for ACCEPTED status
     }
 }
