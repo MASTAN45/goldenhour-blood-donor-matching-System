@@ -3,7 +3,6 @@ package com.lifelink.service;
 import com.lifelink.dto.AiAdminDtos.*;
 import com.lifelink.entity.*;
 import com.lifelink.repository.*;
-import com.lifelink.chat.GeminiProxyClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,10 +25,7 @@ public class AiAdminService {
     private final UserRepository userRepo;
     private final AiUsageService aiUsageService;
 
-    @Autowired(required = false)
-    private GeminiProxyClient proxyClient;
-
-    public AiAdminService(AiSettingsRepository settingsRepo,
+        public AiAdminService(AiSettingsRepository settingsRepo,
                           AiUsageDailyRepository dailyRepo,
                           AiUsageLogRepository logRepo,
                           AuditLogRepository auditLogRepo,
@@ -50,7 +46,7 @@ public class AiAdminService {
     public AiStatusView getStatus() {
         AiSettings settings = settingsRepo.getSettings();
         
-        boolean proxyReachable = proxyClient != null && proxyClient.isReachable();
+        boolean proxyReachable = false /* proxy removed */;
         
         return new AiStatusView(
             settings.getAiEnabled(),
