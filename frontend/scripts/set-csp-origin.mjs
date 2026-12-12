@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * set-csp-origin.mjs
  * 
@@ -65,7 +65,7 @@ if (vercelJson.headers) {
 }
 
 if (!replaced) {
-  console.warn('[set-csp-origin] WARNING: No CSP placeholders found in vercel.json');
+  console.log('[set-csp-origin] No placeholders found (using hardcoded values)');
 }
 
 // Write back

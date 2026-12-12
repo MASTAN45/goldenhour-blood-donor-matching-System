@@ -27,8 +27,7 @@ public class ChatService {
     private final AiUsageService aiUsageService;
     private final ChatUnansweredRepository unansweredRepo;
 
-    @Autowired(required = false)
-    private GeminiProxyClient proxyClient;
+    
     private final ChatFeedbackRepository feedbackRepo;
     private final DonorProfileRepository donorRepo;
     private final HospitalRepository hospitalRepo;
@@ -122,16 +121,18 @@ public class ChatService {
             }
         }
 
-        // 5. OPTIONAL AI FALLBACK (Gemini free tier ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â question text only, no PII)
+        // 5. OPTIONAL AI FALLBACK (Gemini direct API - no proxy)
+        String aiReply = null;
         if (geminiClient.isEnabled()) {
+            // Call Gemini API directly from US-region backend
             String systemPrompt = buildSystemPrompt();
-            String aiReply = geminiClient.ask(systemPrompt, message);
-            if (aiReply != null && !aiReply.isBlank()) {
-                return new ChatResponse(msgId, aiReply, "ai",
-                    faqEngine.getSuggestions(role, 3), List.of());
-            }
+            aiReply = geminiClient.ask(systemPrompt, message);
         }
 
+        if (aiReply != null && !aiReply.isBlank()) {
+            return new ChatResponse(msgId, aiReply, "ai",
+                faqEngine.getSuggestions(role, 3), List.of());
+        }
         // 6. FALLBACK
         unansweredRepo.save(new ChatUnanswered(
                 com.lifelink.util.TextSanitizer.cleanAndLimit(message, 500), role));

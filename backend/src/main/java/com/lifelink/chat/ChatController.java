@@ -32,9 +32,7 @@ public class ChatController {
     private final AiUsageService aiUsageService;
     private final UserRepository userRepository;
 
-    @org.springframework.beans.factory.annotation.Autowired(required = false)
-    private GeminiProxyClient proxyClient;
-    private final ChatUnansweredRepository unansweredRepo;
+        private final ChatUnansweredRepository unansweredRepo;
     private final ChatFeedbackRepository feedbackRepo;
 
     public ChatController(ChatService chatService, FaqEngine faqEngine,
@@ -101,7 +99,7 @@ public class ChatController {
         health.put("aiAvailable", aiUsageService.isAiAvailable());
         health.put("currentStatus", settings.getCurrentStatus());
         health.put("model", geminiClient.getModel() != null ? geminiClient.getModel() : "");
-        health.put("proxyEnabled", proxyClient != null && proxyClient.isEnabled());
+        health.put("proxyEnabled", false); // Proxy removed - direct API only
         health.put("dailyTokenLimit", settings.getDailyTokenLimit());
         health.put("tokensUsedToday", todayUsage.getTotalTokens());
         health.put("remainingTokens", aiUsageService.getRemainingTokens());

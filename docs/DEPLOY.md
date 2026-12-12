@@ -1,4 +1,4 @@
-﻿# GoldenHour Deployment Guide
+# GoldenHour Deployment Guide
 
 > **Zero-surprise deployment runbook for GoldenHour blood donor network**
 
@@ -40,7 +40,7 @@ node -e "console.log(require('crypto').randomBytes(16).toString('base64'))"
 
 ### 2.2 Configure Service
 - **Name**: `goldenhour-backend`
-- **Region**: Singapore (or closest to your users)
+- **Region**: US East (or closest to your users)
 - **Branch**: `feature/realism`
 - **Root Directory**: Leave empty (render.yaml handles this)
 - **Environment**: Docker

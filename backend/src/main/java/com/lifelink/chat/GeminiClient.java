@@ -18,6 +18,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
+import com.lifelink.service.AiUsageService;
+import org.springframework.beans.factory.annotation.Autowired;
 
 @Component
 public class GeminiClient {
@@ -46,6 +48,9 @@ public class GeminiClient {
 
     private RestClient restClient;
     private RestClient startupCheckClient;
+    
+    @Autowired(required = false)
+    private AiUsageService aiUsageService;
 
     @PostConstruct
     public void init() {
@@ -170,6 +175,12 @@ public class GeminiClient {
      */
     public String ask(String systemPrompt, String userQuestion) {
         if (!isEnabled() || userQuestion == null || userQuestion.isBlank()) return null;
+
+        // Check if AI is available (admin disable or quota exhausted)
+        if (aiUsageService != null && !aiUsageService.isAiAvailable()) {
+            log.debug("AI unavailable (admin disabled or quota exhausted)");
+            return null;
+        }
 
         LocalDate today = LocalDate.now();
         if (!today.equals(countDate)) {
