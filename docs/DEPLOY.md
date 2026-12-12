@@ -36,12 +36,12 @@ node -e "console.log(require('crypto').randomBytes(16).toString('base64'))"
 1. Go to https://render.com/dashboard
 2. Click **New** → **Web Service**
 3. Connect your GitHub repository
-4. Select `feature/realism` branch (or your deployment branch)
+4. Select `main` branch
 
 ### 2.2 Configure Service
-- **Name**: `goldenhour-backend`
-- **Region**: US East (or closest to your users)
-- **Branch**: `feature/realism`
+- **Name**: `<your-service-name>` (e.g., goldenhour-backend)
+- **Region**: US East (Oregon, Ohio, or closest US region)
+- **Branch**: `main`
 - **Root Directory**: Leave empty (render.yaml handles this)
 - **Environment**: Docker
 - **Plan**: Free (or Starter for production)
@@ -84,10 +84,17 @@ FRONTEND_URL=https://goldenhour.vercel.app
 CORS_ALLOWED_ORIGINS=https://goldenhour.vercel.app
 ```
 
-#### Optional - AI Chat (Gemini)
+#### AI Chat (Gemini) - Backend calls API directly
 ```
 GEMINI_API_KEY=<your-gemini-api-key>
 GEMINI_MODEL=gemini-1.5-flash
+```
+
+#### Feature Flags (Production defaults)
+```
+SEED_ENABLED=false
+DEMO_LOGINS_ENABLED=false
+HOSPITAL_AUTO_VERIFY=false
 ```
 
 #### Optional - Cloudflare Turnstile
@@ -96,16 +103,22 @@ TURNSTILE_ENABLED=true
 TURNSTILE_SECRET_KEY=<your-turnstile-secret>
 ```
 
+**Required Render Variables Summary:**
+DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD, JWT_SECRET, APP_SECRET_KEY, ADMIN_TOTP_ENCRYPTION_KEY, BREVO_API_KEY, MAIL_FROM_EMAIL, ADMIN_EMAIL, ADMIN_INITIAL_PASSWORD, FRONTEND_URL, CORS_ALLOWED_ORIGINS, GEMINI_API_KEY, GEMINI_MODEL
+
+**Required Feature Flags:**
+SEED_ENABLED=false, DEMO_LOGINS_ENABLED=false, HOSPITAL_AUTO_VERIFY=false
+
 ### 2.4 Deploy
 1. Click **Create Web Service**
 2. Wait for Docker build (5-8 minutes first time)
 3. Check logs for "Started LifelinkApplication" message
-4. Verify health: `https://goldenhour-backend.onrender.com/actuator/health` returns `{"status":"UP"}`
+4. Verify health: `https://<your-service>.onrender.com/actuator/health` returns `{"status":"UP"}`
 
 ### 2.5 Verify Database Migrations
 Check logs for Flyway migration count. Should see:
 ```
-Flyway: Successfully applied 20 migrations
+Flyway: Successfully applied X migrations
 ```
 
 ### 2.6 Verify Admin Account
@@ -120,7 +133,7 @@ Bootstrap admin created: admin@yourdomain.com
 ### 3.1 Connect Repository
 1. Go to https://vercel.com/new
 2. Import your GitHub repository
-3. Select `feature/realism` branch
+3. Select `main` branch
 
 ### 3.2 Configure Project
 - **Framework Preset**: Vite
@@ -133,12 +146,12 @@ Bootstrap admin created: admin@yourdomain.com
 
 #### Required
 ```
-VITE_API_URL=https://goldenhour-backend.onrender.com/api/v1
+VITE_API_URL=https://<your-service>.onrender.com/api/v1
 ```
 
 #### Optional - WebSocket
 ```
-VITE_WS_URL=wss://goldenhour-backend.onrender.com/ws
+VITE_WS_URL=wss://<your-service>.onrender.com/ws
 ```
 
 #### Optional - Maps (MapTiler)
@@ -159,7 +172,7 @@ VITE_TURNSTILE_SITE_KEY=<your-turnstile-site-key>
 3. Verify deployment at your Vercel URL (e.g., `https://goldenhour.vercel.app`)
 
 ### 3.5 Update Backend CORS
-1. Return to Render dashboard → goldenhour-backend → Environment
+1. Return to Render dashboard → <your-service> → Environment
 2. Update `FRONTEND_URL` and `CORS_ALLOWED_ORIGINS` with your actual Vercel URL:
    ```
    FRONTEND_URL=https://goldenhour.vercel.app
@@ -167,18 +180,11 @@ VITE_TURNSTILE_SITE_KEY=<your-turnstile-site-key>
    ```
 3. Click **Save Changes** (triggers redeploy)
 
-### 3.6 Update CSP Headers (Optional but Recommended)
-In `frontend/vercel.json`, replace placeholders before deploying:
-- `RENDER_BACKEND_URL` → `https://goldenhour-backend.onrender.com/api/v1`
-- `RENDER_HOST` → `goldenhour-backend.onrender.com`
-
-Then commit and redeploy.
-
 ## 4. Post-Deployment Verification
 
 ### 4.1 Backend Health
 ```bash
-curl https://goldenhour-backend.onrender.com/actuator/health
+curl https://<your-service>.onrender.com/actuator/health
 # Expected: {"status":"UP"}
 ```
 
@@ -205,7 +211,7 @@ Check Render logs for active connections. No errors should appear.
 ## 5. Custom Domain Setup (Optional)
 
 ### Backend (Render)
-1. Render dashboard → goldenhour-backend → Settings → Custom Domain
+1. Render dashboard → <your-service> → Settings → Custom Domain
 2. Add your domain (e.g., `api.goldenhour.org`)
 3. Update DNS with CNAME record
 4. Update frontend `VITE_API_URL` to new domain
@@ -241,7 +247,7 @@ Check Render logs for active connections. No errors should appear.
 ## 7. Rollback Procedure
 
 ### Backend Rollback
-1. Render dashboard → goldenhour-backend → Manual Deploy
+1. Render dashboard → <your-service> → Manual Deploy
 2. Select previous successful build
 3. Deploy
 
@@ -306,4 +312,4 @@ Check Render logs for active connections. No errors should appear.
 - Check Render/Vercel logs for detailed error messages
 - Verify `render.yaml` matches your configuration
 
-**Last Updated**: 2025-01-31
+**Last Updated**: 2026-12-13
