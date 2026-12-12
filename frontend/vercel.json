@@ -22,7 +22,7 @@
                         "headers":  [
                                         {
                                             "key":  "Content-Security-Policy",
-                                            "value":  "default-src \u0027self\u0027; script-src \u0027self\u0027; worker-src \u0027self\u0027 blob:; child-src \u0027self\u0027 blob:; img-src \u0027self\u0027 data: blob: https://api.maptiler.com; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com https://api.maptiler.com; font-src \u0027self\u0027 https://fonts.gstatic.com https://api.maptiler.com data:; connect-src \u0027self\u0027 RENDER_BACKEND_URL https://api.maptiler.com wss://RENDER_HOST; frame-src https://challenges.cloudflare.com; frame-ancestors \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027"
+                                            "value":  "default-src \u0027self\u0027; script-src \u0027self\u0027; worker-src \u0027self\u0027 blob:; child-src \u0027self\u0027 blob:; img-src \u0027self\u0027 data: blob: https://api.maptiler.com; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com https://api.maptiler.com; font-src \u0027self\u0027 https://fonts.gstatic.com https://api.maptiler.com data:; connect-src 'self' https://goldenhour-blood-donor-matching-system.onrender.com wss://goldenhour-blood-donor-matching-system.onrender.com https://api.maptiler.com; frame-src https://challenges.cloudflare.com; frame-ancestors \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027"
                                         },
                                         {
                                             "key":  "X-Frame-Options",
