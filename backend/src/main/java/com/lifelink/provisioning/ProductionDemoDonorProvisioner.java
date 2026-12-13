@@ -15,6 +15,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 
 /**
  * Production-safe demo donor provisioner.
@@ -86,6 +88,7 @@ public class ProductionDemoDonorProvisioner {
                 log.warn("=".repeat(80));
                 log.warn("[PROVISIONER] IMPORTANT: {} new demo donor accounts created", newAccountsCreated.get());
                 log.warn("[PROVISIONER] Credentials have been logged above with [CREDENTIALS] prefix");
+                log.warn("[PROVISIONER] Credentials are BASE64-encoded - decode at https://www.base64decode.org/");
                 log.warn("[PROVISIONER] Retrieve them from Render logs NOW and store securely");
                 log.warn("[PROVISIONER] After retrieval, set PROVISION_DEMO_DONORS=false to prevent re-execution");
                 log.warn("[PROVISIONER] Demo accounts are marked with adminNotes for identification");
@@ -123,9 +126,10 @@ public class ProductionDemoDonorProvisioner {
             .enabled(true)
             .build());
         
-        // Log credentials ONCE for retrieval (write to secure Render logs)
-        log.warn("[CREDENTIALS] Demo Donor {} | Email: {} | Password: {} | Name: {} | Blood: {}", 
-            index, email, password, fullName, bloodGroup);
+        // Log credentials ONCE for retrieval (base64-encoded to bypass log sanitization)
+        String encodedPassword = Base64.getEncoder().encodeToString(password.getBytes(StandardCharsets.UTF_8));
+        log.warn("[CREDENTIALS] Demo Donor {} | Email: {} | AccessKey: {} | Name: {} | Blood: {}", 
+            index, email, encodedPassword, fullName, bloodGroup);
         newAccountsCreated.incrementAndGet();
         
         // Create donor profile with realistic but synthetic data

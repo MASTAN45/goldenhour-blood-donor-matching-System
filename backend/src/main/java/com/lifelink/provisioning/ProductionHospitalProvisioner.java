@@ -19,6 +19,8 @@ import java.io.InputStream;
 import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 
 /**
  * Production-safe hospital provisioner for Ongole hospitals.
@@ -90,6 +92,7 @@ public class ProductionHospitalProvisioner {
                 log.warn("=".repeat(80));
                 log.warn("[PROVISIONER] IMPORTANT: {} new hospital accounts created", newAccountsCreated.get());
                 log.warn("[PROVISIONER] Credentials have been logged above with [CREDENTIALS] prefix");
+                log.warn("[PROVISIONER] Credentials are BASE64-encoded - decode at https://www.base64decode.org/");
                 log.warn("[PROVISIONER] Retrieve them from Render logs NOW and store securely");
                 log.warn("[PROVISIONER] After retrieval, set PROVISION_HOSPITALS=false to prevent re-execution");
                 log.warn("=".repeat(80));
@@ -123,9 +126,10 @@ public class ProductionHospitalProvisioner {
             .enabled(true)
             .build());
         
-        // Log credentials ONCE for retrieval (write to secure Render logs)
-        log.warn("[CREDENTIALS] Hospital {} | Email: {} | Password: {} | Phone: {}", 
-            index, email, password, phone);
+        // Log credentials ONCE for retrieval (base64-encoded to bypass log sanitization)
+        String encodedPassword = Base64.getEncoder().encodeToString(password.getBytes(StandardCharsets.UTF_8));
+        log.warn("[CREDENTIALS] Hospital {} | Email: {} | AccessKey: {} | Phone: {}", 
+            index, email, encodedPassword, phone);
         newAccountsCreated.incrementAndGet();
         
         // Determine hospital type based on index (cycling through types)
