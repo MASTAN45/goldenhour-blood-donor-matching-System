@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
+import { createHtmlPlugin } from 'vite-plugin-html'
 import { minify } from 'rolldown/utils'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -52,8 +53,25 @@ export default defineConfig(({ mode }) => {
   const loaded = loadEnv(mode, __dirname, '')
   const env = { ...loaded, ...process.env }
 
+  // Production URL for Open Graph (use env var or default)
+  const productionUrl = env.VITE_PUBLIC_URL || 'https://goldenhour-blood-donor-matching-sys.vercel.app'
+
   return {
-    plugins: [react(), httpsEnforcementPlugin(env), dropConsoleProdPlugin()],
+    plugins: [
+      react(),
+      createHtmlPlugin({
+        inject: {
+          data: {
+            ogTitle: 'GoldenHour — Every Drop Counts. Every Second Matters.',
+            ogDescription: 'GoldenHour connects blood donors with people in need through a reliable blood donor matching platform. Discover donors, create blood requests, and connect with participating hospitals.',
+            ogImage: `${productionUrl}/og-image.png`,
+            ogUrl: productionUrl,
+          },
+        },
+      }),
+      httpsEnforcementPlugin(env),
+      dropConsoleProdPlugin()
+    ],
     resolve: {
       alias: {
         '@testing-library/react': path.resolve(__dirname, 'src/test/test-utils.jsx'),

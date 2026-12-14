@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, ThumbsUp, ThumbsDown, Copy, Trash2, RotateCcw, ChevronRight, Heart } from 'lucide-react';
 import { chat, donor } from '../../lib/api';
@@ -88,6 +88,7 @@ function renderMarkdownLite(text) {
 export const JaanuWidget = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
@@ -180,6 +181,13 @@ export const JaanuWidget = () => {
       setTimeout(() => inputRef.current?.focus(), 150);
     }
   }, [open]);
+
+  // Auto-close chatbot on route change (Phase 7 requirement)
+  useEffect(() => {
+    if (open) {
+      setOpen(false);
+    }
+  }, [location.pathname]);
 
   // Keyboard shortcut: "?" to toggle
   useEffect(() => {
@@ -328,7 +336,7 @@ export const JaanuWidget = () => {
             onClick={() => setOpen(true)}
             aria-label="Open Jaanu assistant"
             title="Any doubts? Ask Jaanu."
-            className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 w-14 h-14 rounded-full
+            className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 w-14 h-14 md:w-16 md:h-16 rounded-full
               bg-gradient-to-br from-crimson to-rose-700 text-white shadow-lg shadow-crimson/30
               flex items-center justify-center hover:scale-105 transition-transform
               focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 focus-visible:ring-offset-black"
@@ -356,7 +364,7 @@ export const JaanuWidget = () => {
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
             transition={reduced ? { duration: DURATIONS.reduced } : SPRINGS.snappy}
             className="fixed bottom-0 right-0 md:bottom-6 md:right-6 z-50
-              w-full md:w-96 h-[85vh] md:h-[32rem] md:max-h-[80vh] md:rounded-2xl
+              w-full md:w-[400px] h-[90vh] md:h-[600px] md:max-h-[80vh] md:rounded-2xl
               glass border border-white/10 flex flex-col overflow-hidden shadow-2xl"
           >
             {/* Header */}

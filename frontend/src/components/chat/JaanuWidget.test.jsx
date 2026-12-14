@@ -8,6 +8,7 @@ import path from 'path';
 const mockNavigate = vi.fn();
 vi.mock('react-router-dom', () => ({
   useNavigate: () => mockNavigate,
+  useLocation: () => ({ pathname: '/test' }),
   MemoryRouter: ({ children }) => children,
 }));
 
