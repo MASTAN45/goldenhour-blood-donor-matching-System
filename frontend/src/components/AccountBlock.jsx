@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   User, Building2, Shield, FileText, Settings,
@@ -228,7 +228,7 @@ export const AccountBlock = ({ isMobileSheet = false, onCloseMobile }) => {
             className="p-2 text-white/60 hover:text-white rounded-full bg-white/5"
             aria-label="Close menu"
           >
-            âœ•
+            ✕
           </button>
         </div>
 
@@ -346,4 +346,3 @@ const MenuItem = ({ to, icon: Icon, label, onClick }) => (
     <span className="truncate">{label}</span>
   </Link>
 );
-

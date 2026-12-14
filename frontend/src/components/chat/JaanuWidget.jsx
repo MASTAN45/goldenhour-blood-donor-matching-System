@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, ThumbsUp, ThumbsDown, Copy, Trash2, RotateCcw, ChevronRight, Heart } from 'lucide-react';
@@ -466,10 +466,10 @@ export const JaanuWidget = () => {
                       {formatTime(msg.ts)}
                       {msg.source && msg.role === 'bot' && (
                         <span className="ml-1.5 text-white/20">
-                          {msg.source === 'personal' ? 'â€¢ from your data' :
-                           msg.source === 'faq' ? 'â€¢ FAQ' :
-                           msg.source === 'ai' ? 'â€¢ AI' :
-                           msg.source === 'emergency' ? 'â€¢ emergency' : ''}
+                          {msg.source === 'personal' ? '• from your data' :
+                           msg.source === 'faq' ? '• FAQ' :
+                           msg.source === 'ai' ? '• AI' :
+                           msg.source === 'emergency' ? '• emergency' : ''}
                         </span>
                       )}
                     </div>
@@ -613,4 +613,3 @@ export const JaanuWidget = () => {
     </>
   );
 };
-
