@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+﻿import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   User, Building2, Shield, FileText, Settings,
@@ -228,7 +228,7 @@ export const AccountBlock = ({ isMobileSheet = false, onCloseMobile }) => {
             className="p-2 text-white/60 hover:text-white rounded-full bg-white/5"
             aria-label="Close menu"
           >
-            ✕
+            âœ•
           </button>
         </div>
 
@@ -264,7 +264,7 @@ export const AccountBlock = ({ isMobileSheet = false, onCloseMobile }) => {
             initial={popoverVariants.initial}
             animate={popoverVariants.animate}
             exit={popoverVariants.exit}
-            className="absolute bottom-full left-0 mb-3 w-72 glass border border-white/15 rounded-3xl shadow-2xl z-50 p-2 overflow-hidden backdrop-blur-2xl"
+            className="absolute bottom-full left-0 mb-3 w-72 panel-opaque rounded-3xl z-50 p-2 overflow-hidden"
           >
             {/* Header info in menu */}
             <div className="px-3 py-2.5 border-b border-white/10 mb-1">
@@ -346,3 +346,4 @@ const MenuItem = ({ to, icon: Icon, label, onClick }) => (
     <span className="truncate">{label}</span>
   </Link>
 );
+

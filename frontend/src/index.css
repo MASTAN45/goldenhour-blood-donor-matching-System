@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -31,6 +31,28 @@
   .glass {
     @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-lg shadow-black/20;
   }
+  
+  /* Opaque panel for dropdowns and modals requiring full readability */
+  .panel-opaque {
+    background-color: rgba(11, 10, 31, 0.95);
+    @apply backdrop-blur-xl border border-white/15 shadow-2xl shadow-black/40;
+  }
+
+  /* Chat panel with sufficient opacity for readability over any background */
+  .chat-panel {
+    background-color: rgba(11, 10, 31, 0.98);
+    @apply backdrop-blur-xl border border-white/15 shadow-2xl;
+  }
+
+  /* Chat message backgrounds with proper contrast */
+  .chat-message-bot {
+    @apply bg-white/10 backdrop-blur-sm;
+  }
+
+  .chat-message-user {
+    @apply bg-crimson/25;
+  }
+  
   .btn {
     @apply px-6 py-3 rounded-3xl font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-gold;
   }
@@ -43,7 +65,7 @@
   .skeleton {
     @apply motion-safe:animate-shimmer bg-gradient-to-r from-white/5 via-white/10 to-white/5 bg-[length:1000px_100%] rounded-2xl;
   }
-  /* Form inputs — dark-only */
+  /* Form inputs - dark-only */
   .input-primary {
     @apply bg-white/5 border border-white/20 rounded-xl text-white placeholder:text-white/40
            focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold/50 transition-colors;

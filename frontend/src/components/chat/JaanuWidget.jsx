@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+﻿import { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, ThumbsUp, ThumbsDown, Copy, Trash2, RotateCcw, ChevronRight, Heart } from 'lucide-react';
@@ -365,7 +365,7 @@ export const JaanuWidget = () => {
             transition={reduced ? { duration: DURATIONS.reduced } : SPRINGS.snappy}
             className="fixed bottom-0 right-0 md:bottom-6 md:right-6 z-50
               w-full md:w-[400px] h-[90vh] md:h-[600px] md:max-h-[80vh] md:rounded-2xl
-              glass border border-white/10 flex flex-col overflow-hidden shadow-2xl"
+              chat-panel flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-black/20">
@@ -402,7 +402,7 @@ export const JaanuWidget = () => {
               {/* Welcome */}
               {messages.length === 0 && (
                 <div className="space-y-3">
-                  <div className="bg-white/5 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-white/80 max-w-[85%]">
+                  <div className="chat-message-bot rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-white border border-white/10 max-w-[85%]">
                     {welcomeMsg}
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -452,10 +452,10 @@ export const JaanuWidget = () => {
                       title={msg.answerShort || undefined}
                       className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                         msg.role === 'user'
-                          ? 'bg-crimson/20 text-white rounded-br-sm'
+                          ? 'chat-message-user text-white rounded-br-sm border border-crimson/30'
                           : msg.source === 'emergency'
                             ? 'bg-red-900/40 border border-red-500/30 text-white rounded-tl-sm'
-                            : 'bg-white/5 text-white/80 rounded-tl-sm'
+                            : 'chat-message-bot text-white rounded-tl-sm border border-white/10'
                       }`}
                     >
                       <div>{renderMarkdownLite(msg.text)}</div>
@@ -466,10 +466,10 @@ export const JaanuWidget = () => {
                       {formatTime(msg.ts)}
                       {msg.source && msg.role === 'bot' && (
                         <span className="ml-1.5 text-white/20">
-                          {msg.source === 'personal' ? '• from your data' :
-                           msg.source === 'faq' ? '• FAQ' :
-                           msg.source === 'ai' ? '• AI' :
-                           msg.source === 'emergency' ? '• emergency' : ''}
+                          {msg.source === 'personal' ? 'â€¢ from your data' :
+                           msg.source === 'faq' ? 'â€¢ FAQ' :
+                           msg.source === 'ai' ? 'â€¢ AI' :
+                           msg.source === 'emergency' ? 'â€¢ emergency' : ''}
                         </span>
                       )}
                     </div>
@@ -613,3 +613,4 @@ export const JaanuWidget = () => {
     </>
   );
 };
+
